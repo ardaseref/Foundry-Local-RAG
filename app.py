@@ -34,6 +34,13 @@ st.set_page_config(
 )
 
 # Session state initialization
+# Streamlit reruns the entire script on every interaction.
+# st.session_state is a persistent dict that survives reruns.
+#
+# We store:
+#   pipeline  -- RAGPipeline instance (models loaded once)
+#   messages  -- Chat history [{role, content, sources}, ...]
+#   is_ready  -- True once both models are loaded
 
 def init_session_state():
     """Create session-state keys if they don't already exist."""
@@ -47,6 +54,16 @@ def init_session_state():
         st.session_state.is_ready = False
 
 # Model loading (thread-safe)
+# The Foundry Local SDK downloads models on a background thread.
+# That thread doesn't have Streamlit's ScriptRunContext, which
+# causes "missing ScriptRunContext" warnings when the callback
+# tries to update a progress bar.
+#
+# Fix: Before calling initialize(), we capture the current
+# thread's ScriptRunContext. Inside the callback (which runs
+# on the SDK's internal thread), we re-attach that context
+# via add_script_run_ctx(). This makes the progress bar
+# update completely thread-safe.
 
 def load_models():
     """
