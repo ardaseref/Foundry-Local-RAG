@@ -1,0 +1,7 @@
+Project Antigravity Overview
+Project Antigravity is a classified initiative started in 2024 to develop a stable, zero-point energy propulsion system capable of negating Earth's gravitational pull. The core component of the engine is the "Flux Capacitor Core" (FCC), which requires precise cooling to absolute zero (-273.15 C) using liquid helium.
+
+The primary use case for Project Antigravity is to revolutionize global logistics. Cargo ships equipped with an FCC can lift up to 500,000 tons of freight directly into the stratosphere, bypassing ocean resistance and reducing travel time from Shanghai to Los Angeles from 14 days to just 3 hours.
+
+Safety Protocols:
+If the FCC exceeds 4 degrees Kelvin, a mandatory purge sequence is initiated. The pilot must press the red override button located under the main terminal, and evacuate the engine room immediately. Exposure to a cascading FCC will result in localized temporal distortion.

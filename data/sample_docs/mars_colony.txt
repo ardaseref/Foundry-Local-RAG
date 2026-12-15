@@ -1,0 +1,8 @@
+Mars Colony Guidelines - Alpha Sector
+Welcome to Alpha Sector! To ensure the survival and prosperity of our Martian colony, all residents must adhere to the following strict guidelines:
+
+1. Oxygen Rationing: Each resident is allotted 2.4 kilograms of synthetic O2 per day. Engaging in high-cardio activities outside the designated dome gyms will consume your rations faster. If your ration drops below 10%, an automated fine of 500 Mars Credits is deducted from your account.
+
+2. Sandstorm Procedures: Martian sandstorms can last for weeks. When the sirens sound (three short blasts), all residents must return to the subterranean levels within 15 minutes. Exterior airlocks are automatically sealed and will not open until the storm passes.
+
+3. Agriculture: The hydroponics bay on level 4 is responsible for 80% of our food. Unauthorized entry is strictly prohibited due to the delicate balance of the genetically modified Martian potatoes.
