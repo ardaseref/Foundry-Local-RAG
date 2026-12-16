@@ -65,30 +65,34 @@ python ingest.py
 streamlit run app.py
 ```
 
-To run the reproducible offline retrieval and SQLite vector-scan benchmark (no Foundry Local daemon required):
+To run the offline unit tests and reproducible retrieval benchmark (no Foundry Local daemon required):
 ```bash
+pytest -v
 python eval_retrieval.py
 ```
-Pass `--live` to run the same evaluation queries against `qwen3-embedding-0.6b` when `foundry_local_sdk` is installed.
+Pass `--live` to `eval_retrieval.py` to run the same evaluation queries against `qwen3-embedding-0.6b` when `foundry_local_sdk` is installed.
 
 ## Verification and Benchmarks
 
-### 1. Reproducible Retrieval Pipeline Benchmark (`python eval_retrieval.py`)
+### 1. Unit Tests (`pytest -v`)
 
-Measured locally on the 7 sample documents in `data/sample_docs/` (`2,048` words -> `18` chunks using `CHUNK_SIZE=150`, `CHUNK_OVERLAP=30`):
+**6/6 unit tests passing** in `tests/test_pipeline.py`, verifying sentence-boundary sliding-window chunking, cosine similarity edge cases, dual-prompt RAG/chat routing, `<think>` tag stripping, and prompt-bleed termination.
+
+### 2. Reproducible Offline Retrieval Harness (`python eval_retrieval.py`)
+
+Measured locally on the 7 technical reference documents in `data/sample_docs/` (`2,133` words -> `21` chunks using `CHUNK_SIZE=150`, `CHUNK_OVERLAP=30`):
 
 | Metric | Measured Value |
 |---|---|
-| Mode | `offline-tfidf` (deterministic L2-normalized TF-IDF, `2,777` dims) |
-| Chunking Latency | `5.22 ms` (`18` chunks from `7` `.txt` files) |
-| SQLite Write + Commit | `45.55 ms` (`356.0 KB` database) |
-| Avg SQLite Query Scan (TF-IDF) | `23.14 ms` across `11` queries |
-| Avg SQLite Query Scan (`1024`-dim) | `7.02 ms` (matches `qwen3-embedding-0.6b` vector size) |
-| In-Corpus Retrieval Accuracy | `9/9` Top-1 (`100.0%`), `9/9` Top-3 (`100.0%`) |
-| Out-of-Corpus Rejection | `2/2` rejected below `0.15` threshold |
-| Live ONNX / LLM Generation | `[NOT RUN LIVE]` in this environment (`foundry_local_sdk` not installed in system Python) |
+| Mode | `offline-tfidf` (deterministic L2-normalized TF-IDF, `2,880` dims) |
+| Chunking Latency | `0.84 ms` (`21` chunks from `7` `.txt` files) |
+| SQLite Write + Commit | `79.82 ms` (`416.0 KB` database) |
+| Avg SQLite Query Scan (`1024`-dim, `N=21` chunks) | `8.87 ms` (matches `qwen3-embedding-0.6b` vector size; linear Python scan) |
+| In-Corpus Retrieval Accuracy (Offline TF-IDF) | `9/9` Top-1 (`100.0%`), `9/9` Top-3 (`100.0%`) |
+| Out-of-Corpus Rejection (Offline TF-IDF) | `2/2` rejected below `0.15` threshold |
+| Live ONNX / LLM Mode | Requires local `foundry_local_sdk` installation (`python eval_retrieval.py --live`) |
 
-### 2. Historical Live ONNX + CUDA Stabilization Harness (2026-09-29)
+### 3. Historical Live ONNX + CUDA Stabilization Harness (2026-09-29)
 
 From prior live execution logs with `foundry-local-sdk-winml` on a 3-document / 7-chunk knowledge base (`foundry_local.txt`, `prompt_engineering.txt`, `rag_overview.txt`):
 - Registered ONNX Execution Providers: `CUDAExecutionProvider`, `WebGpuExecutionProvider`, `NvTensorRTRTXExecutionProvider` (`25,103 ms`–`37,650 ms` cold bootstrap); chat model variant `Phi-4-mini-instruct-cuda-gpu:5`.

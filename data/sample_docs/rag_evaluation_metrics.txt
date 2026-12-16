@@ -1,0 +1,7 @@
+Evaluating Retrieval-Augmented Generation Pipelines
+
+Evaluating a RAG system requires separating retrieval quality from answer generation quality. Core offline retrieval metrics include Top-1 accuracy, Top-k recall, Mean Reciprocal Rank (MRR), and out-of-corpus rejection rate. An effective test harness should verify both positive hits—confirming the ground-truth source ranks first—and negative queries whose answers do not exist in the knowledge base.
+
+Similarity threshold calibration is a common failure point in dense embedding pipelines. Dense encoders map short conversational greetings such as "Hello, how are you?" into generic regions of embedding space that can spuriously exceed static cosine thresholds against technical prose. Without a lightweight intent gate or greeting filter before vector search, the pipeline may route casual chat through the strict RAG prompt instead of the general chat fallback.
+
+End-to-end verification should also check output safety invariants: stripping internal reasoning tags before streaming to users, halting generation if system-prompt phrasing leaks into model output, and verifying cross-lingual retrieval behavior when user queries and source documents are written in different languages.

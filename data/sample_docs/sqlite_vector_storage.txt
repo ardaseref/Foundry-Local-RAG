@@ -1,0 +1,7 @@
+Embedded SQLite Vector Storage and Scaling Trade-Offs
+
+For desktop and offline Retrieval-Augmented Generation (RAG) prototypes, an embedded SQLite database eliminates external vector server infrastructure, Docker daemons, and network ports. Each document chunk is stored in a single table containing chunk metadata, raw text, and the embedding vector serialized as a JSON array or binary float32 blob.
+
+At query time, a brute-force linear scan loads stored embeddings and computes cosine similarity against the query vector. The computational complexity is O(N * d), where N is the number of stored chunks and d is the embedding dimensionality (such as 1024 dimensions for qwen3-embedding-0.6b). For small personal knowledge bases under a few hundred chunks, pure-Python cosine similarity over JSON-serialized rows avoids native C extension build friction on Windows and executes in a few milliseconds.
+
+As corpus size grows into thousands or millions of chunks, JSON deserialization and pure-Python loops become the primary bottleneck. Production scaling paths follow a clear progression: first, storing packed float32 blobs and computing vectorized matrix-vector dot products with NumPy; second, adopting an embedded SQLite extension such as sqlite-vec; and third, migrating to an approximate nearest neighbor (ANN) index such as HNSW or IVF-PQ in FAISS or pgvector.

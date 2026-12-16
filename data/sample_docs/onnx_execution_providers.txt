@@ -1,0 +1,9 @@
+ONNX Runtime Execution Providers for Local Inference
+
+ONNX Runtime separates model graph definitions from hardware-specific kernels through modular Execution Providers (EPs). Rather than compiling separate binaries for each accelerator, a single exported ONNX graph can be partitioned across registered providers in priority order.
+
+On Windows workstations equipped with NVIDIA GPUs, CUDAExecutionProvider and NvTensorRTRTXExecutionProvider accelerate dense matrix multiplications (GEMM) and attention kernels directly in VRAM. When CUDA is unavailable, DirectML or WebGpuExecutionProvider enables vendor-agnostic GPU execution across AMD, Intel, and integrated graphics adapters. Any unsupported operator nodes fall back transparently to the default CPUExecutionProvider.
+
+Selecting the right EP involves a cold-start versus steady-state trade-off. Downloading and registering GPU execution providers adds tens of seconds of one-time bootstrap overhead, and TensorRT engines may compile kernel caches on first launch. Once loaded, however, GPU token generation latency drops dramatically compared to CPU execution, enabling interactive streaming for 3B to 4B parameter instruction models on consumer hardware.
+
+Explicit variant selection is essential when model catalogs expose both CPU and GPU builds. Checking for CUDA variants first, then generic GPU variants, and finally CPU fallback prevents silent degradation to slow CPU inference while keeping the pipeline portable across developer machines.

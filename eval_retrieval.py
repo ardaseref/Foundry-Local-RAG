@@ -62,23 +62,23 @@ EVAL_QUERIES = [
         "in_corpus": True,
     },
     {
-        "query": "What alloy did the Atlanteans use in the Temple of Poseidon?",
-        "expected_source": "atlantis_history.txt",
+        "query": "How do ONNX Runtime Execution Providers handle CUDA, DirectML, and CPU fallback?",
+        "expected_source": "onnx_execution_providers.txt",
         "in_corpus": True,
     },
     {
-        "query": "How much synthetic oxygen per day is allotted in Mars Colony Alpha Sector?",
-        "expected_source": "mars_colony.txt",
+        "query": "What is the query complexity and scaling path for embedded SQLite vector storage?",
+        "expected_source": "sqlite_vector_storage.txt",
         "in_corpus": True,
     },
     {
-        "query": "What happens if the Flux Capacitor Core exceeds 4 degrees Kelvin?",
-        "expected_source": "project_antigravity.txt",
+        "query": "How does INT4 post-training quantization reduce VRAM usage for on-device LLMs?",
+        "expected_source": "llm_quantization_edge.txt",
         "in_corpus": True,
     },
     {
-        "query": "What is the baking temperature and baking time for the chocolate cake?",
-        "expected_source": "recipe_cake.txt",
+        "query": "What core offline retrieval metrics like MRR and out-of-corpus rejection rate are used to evaluate RAG?",
+        "expected_source": "rag_evaluation_metrics.txt",
         "in_corpus": True,
     },
     {
@@ -372,7 +372,7 @@ def main():
     print(f"Avg SQLite query scan:      {metrics['avg_query_ms']:.2f} ms")
     print(
         f"Avg 1024-dim scan (SQLite): {metrics['avg_1024d_scan_ms']:.2f} ms "
-        f"(matches {EMBEDDING_MODEL} dimension)"
+        f"(over N={len(chunks)} chunks, matching {EMBEDDING_MODEL} dimension)"
     )
     print(
         f"In-corpus Top-1 accuracy:   {metrics['top1_hits']}/{metrics['in_corpus_total']} "
@@ -387,7 +387,7 @@ def main():
         f"(threshold={threshold:.2f})"
     )
     if not args.live:
-        print("Live LLM & ONNX inference:  [NOT RUN LIVE] (pass --live when Foundry Local SDK is installed)")
+        print("Live LLM & ONNX inference:  Skipped in offline mode (pass --live when Foundry Local SDK is installed)")
     print("-" * 72)
     for row in metrics["per_query"]:
         print(

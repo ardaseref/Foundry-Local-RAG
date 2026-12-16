@@ -1,0 +1,7 @@
+Quantization and Memory Budgets for On-Device Language Models
+
+Running large language models locally on consumer laptops requires fitting both model weights and the dynamic key-value (KV) cache into bounded GPU VRAM or unified system memory. A 3.8-billion-parameter model stored in 16-bit floating point (FP16) requires roughly 7.6 GB for weights alone before accounting for runtime activations and conversation history.
+
+Post-training quantization (PTQ) compresses weights to 8-bit or 4-bit integer representations (INT8, INT4) using calibration schemes such as AWQ or GPTQ. Moving from FP16 to INT4 cuts static weight memory by nearly fourfold and reduces memory-bandwidth pressure during autoregressive decoding, which is typically memory-bandwidth bound rather than compute bound at batch size one.
+
+Quantization introduces small accuracy trade-offs that matter most on strict instruction following, structured JSON extraction, and multi-step reasoning. Pairing compact 4-bit models with deterministic decoding (low temperature, explicit max token caps) and external programmatic guardrails helps maintain reliable outputs while staying within an 8 GB consumer VRAM envelope.
